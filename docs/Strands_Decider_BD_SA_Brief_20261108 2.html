@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strands Decider — GFD BD / SA Brief（2026-11-08）</title>
+<style>
+:root{--ink:#1f2328;--muted:#59636e;--line:#d8dee4;--bg:#fff;--side:#f6f8fa;--accent:#0b5cad;--warn:#b35c00;--warnbg:#fff6e5;--note:#e8f1fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.7;color:var(--ink);background:var(--bg)}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr)}
+nav#TOC{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);border-right:1px solid var(--line);padding:20px 14px;font-size:13px}
+nav#TOC .brand{font-weight:700;font-size:14px;margin:0 0 10px 6px;color:var(--accent)}
+nav#TOC ul{list-style:none;margin:0;padding-left:0}
+nav#TOC>ul>li{margin:2px 0}
+nav#TOC li li{padding-left:14px}
+nav#TOC a{display:block;padding:3px 6px;border-radius:4px;color:var(--ink);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav#TOC a:hover{background:#e6ebf1}
+nav#TOC>ul>li>a{font-weight:600}
+main{max-width:1320px;padding:32px 48px 80px;min-width:0}
+.banner{background:var(--warnbg);border:1px solid #f0c27b;border-left:5px solid var(--warn);padding:8px 14px;border-radius:6px;margin:0 0 20px;font-size:13.5px;color:#5a3a00}
+h1{font-size:26px;margin:0 0 12px;line-height:1.3}
+h2{font-size:21px;margin:44px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:17px;margin:30px 0 10px;color:var(--accent)}
+h4{font-size:15px;margin:20px 0 8px}
+p{margin:8px 0}
+blockquote{margin:10px 0;padding:8px 14px;background:var(--note);border-left:4px solid var(--accent);border-radius:4px;color:#24364d}
+blockquote p{margin:4px 0}
+a{color:var(--accent);word-break:break-all}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:#f0f2f4;padding:1px 5px;border-radius:4px;word-break:break-all}
+pre{background:#f6f8fa;border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow:auto;font-size:12.5px;line-height:1.5}
+pre code{background:none;padding:0;word-break:normal}
+.diagram{position:relative;background:#fbfcfd;border:1px solid var(--line);border-radius:6px;padding:12px;margin:12px 0 18px}
+.diagram svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.diagram .tools{position:absolute;top:8px;right:8px;display:flex;gap:6px}
+.diagram .tools button,.lightbox .tools button{font:12px -apple-system,sans-serif;padding:3px 9px;border:1px solid var(--line);border-radius:4px;background:#fff;cursor:pointer;color:var(--ink)}
+.diagram .tools button:hover,.lightbox .tools button:hover{background:#eef2f6}
+.diagram .hint{position:absolute;left:12px;bottom:6px;font-size:11px;color:var(--muted)}
+.lightbox{position:fixed;inset:0;background:rgba(20,24,28,.92);z-index:99;display:none;flex-direction:column}
+.lightbox.open{display:flex}
+.lightbox .tools{display:flex;gap:8px;padding:10px 14px;background:#2b3137;color:#fff;align-items:center}
+.lightbox .tools span{font-size:13px;margin-right:auto}
+.lightbox .canvas{flex:1;overflow:auto;padding:30px;cursor:grab}
+.lightbox .canvas svg{display:block;background:#fff;border-radius:6px;transform-origin:0 0}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:13.5px;line-height:1.55}
+th,td{border:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+th{background:var(--side);font-weight:600;white-space:nowrap}
+tr:nth-child(even) td{background:#fafbfc}
+td:first-child,th:first-child{white-space:nowrap;font-weight:600;min-width:5.5em}
+table.wide-first td:first-child{white-space:normal;font-weight:400}
+td:nth-child(2){min-width:7em}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+ul,ol{padding-left:1.6em}
+li{margin:3px 0}
+strong{font-weight:650}
+.src{color:var(--muted);font-size:12px}
+@media (max-width:1000px){.layout{grid-template-columns:1fr}nav#TOC{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:20px}}
+@media print{nav#TOC{display:none}.layout{display:block}main{max-width:none;padding:0}h2{break-before:page}h2:first-of-type{break-before:auto}a{color:inherit}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav id="TOC" role="doc-toc"><div class="brand">Strands Decider Brief · 目录</div>
+<ul>
+<li><a href="#strands-decider--gfd-bd--sa-brief"
+id="toc-strands-decider--gfd-bd--sa-brief">Strands Decider — GFD BD / SA
+Brief</a>
+<ul>
+<li><a href="#0-一页速查" id="toc-0-一页速查">0. 一页速查</a>
+<ul>
+<li><a href="#背景为什么现在出现决策模型"
+id="toc-背景为什么现在出现决策模型">背景：为什么现在出现"决策模型"</a></li>
+<li><a href="#它是什么不是什么"
+id="toc-它是什么不是什么">它是什么、不是什么</a></li>
+<li><a href="#对-gfd-的五个关键点" id="toc-对-gfd-的五个关键点">对 GFD
+的五个关键点</a></li>
+<li><a href="#一句话给客户" id="toc-一句话给客户">一句话给客户</a></li>
+<li><a href="#三条边界" id="toc-三条边界">三条边界</a></li>
+<li><a href="#关键数字sa-用" id="toc-关键数字sa-用">关键数字（SA
+用）</a></li>
+</ul></li>
+<li><a href="#1-定位llm-和传统分类器之间的空档"
+id="toc-1-定位llm-和传统分类器之间的空档">1. 定位：LLM
+和传统分类器之间的空档</a></li>
+<li><a href="#2-为什么客户会在意" id="toc-2-为什么客户会在意">2.
+为什么客户会在意</a>
+<ul>
+<li><a href="#21-成本amazon-内部工单案例2026-11-官方博客"
+id="toc-21-成本amazon-内部工单案例2026-11-官方博客">2.1 成本（Amazon
+内部工单案例，2026-11 官方博客）</a></li>
+<li><a href="#22-延迟" id="toc-22-延迟">2.2 延迟</a></li>
+<li><a href="#23-合规与数据驻留" id="toc-23-合规与数据驻留">2.3
+合规与数据驻留</a></li>
+<li><a href="#24-置信度" id="toc-24-置信度">2.4 置信度</a></li>
+</ul></li>
+<li><a href="#3-生产案例amazon-内部工单分类"
+id="toc-3-生产案例amazon-内部工单分类">3. 生产案例：Amazon
+内部工单分类</a>
+<ul>
+<li><a href="#31-场景" id="toc-31-场景">3.1 场景</a></li>
+<li><a href="#32-改造步骤" id="toc-32-改造步骤">3.2 改造步骤</a></li>
+<li><a href="#33-部署架构全部标准-aws-服务"
+id="toc-33-部署架构全部标准-aws-服务">3.3 部署架构（全部标准 AWS
+服务）</a></li>
+<li><a href="#34-灰度方法appconfig-三档开关作者说不管用什么模型都该照抄"
+id="toc-34-灰度方法appconfig-三档开关作者说不管用什么模型都该照抄">3.4
+灰度方法：AppConfig 三档开关（作者说"不管用什么模型都该照抄"）</a></li>
+<li><a href="#35-结果" id="toc-35-结果">3.5 结果</a></li>
+<li><a href="#36-作者总结的适用判据" id="toc-36-作者总结的适用判据">3.6
+作者总结的适用判据</a></li>
+<li><a href="#37-踩坑" id="toc-37-踩坑">3.7 踩坑</a></li>
+</ul></li>
+<li><a href="#4-官方列出的场景" id="toc-4-官方列出的场景">4.
+官方列出的场景</a>
+<ul>
+<li><a href="#41-官方-agent-示例工具调用前的拦截"
+id="toc-41-官方-agent-示例工具调用前的拦截">4.1 官方 agent
+示例：工具调用前的拦截</a></li>
+<li><a href="#42-社区衍生" id="toc-42-社区衍生">4.2 社区衍生</a></li>
+</ul></li>
+<li><a href="#5-gfd-客户与场景对位" id="toc-5-gfd-客户与场景对位">5. GFD
+客户与场景对位</a></li>
+<li><a href="#6-落地步骤12-周-poc" id="toc-6-落地步骤12-周-poc">6.
+落地步骤（1–2 周 PoC）</a></li>
+<li><a href="#7-已知坑与限制" id="toc-7-已知坑与限制">7.
+已知坑与限制</a></li>
+<li><a href="#8-竞品对位" id="toc-8-竞品对位">8. 竞品对位</a></li>
+<li><a href="#9-技术细节" id="toc-9-技术细节">9. 技术细节</a>
+<ul>
+<li><a href="#91-架构" id="toc-91-架构">9.1 架构</a></li>
+<li><a href="#91a-什么是底座qwen-和-gemma-是什么关系"
+id="toc-91a-什么是底座qwen-和-gemma-是什么关系">9.1a 什么是"底座"，Qwen
+和 Gemma 是什么关系</a></li>
+<li><a href="#92-三种问题类型" id="toc-92-三种问题类型">9.2
+三种问题类型</a></li>
+<li><a href="#93-cli-示例官方-readme"
+id="toc-93-cli-示例官方-readme">9.3 CLI 示例（官方 README）</a></li>
+<li><a href="#94-http-服务" id="toc-94-http-服务">9.4 HTTP 服务</a></li>
+<li><a href="#95-图像输入" id="toc-95-图像输入">9.5 图像输入</a></li>
+</ul></li>
+<li><a href="#10-版本与选型" id="toc-10-版本与选型">10. 版本与选型</a>
+<ul>
+<li><a href="#101-版本谱系" id="toc-101-版本谱系">10.1 版本谱系</a></li>
+<li><a href="#102-官方选型建议" id="toc-102-官方选型建议">10.2
+官方选型建议</a></li>
+<li><a href="#103-中国区可用性" id="toc-103-中国区可用性">10.3
+中国区可用性</a></li>
+</ul></li>
+<li><a href="#11-口径" id="toc-11-口径">11. 口径</a></li>
+<li><a href="#附录-a引用链接" id="toc-附录-a引用链接">附录
+A：引用链接</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<h1 id="strands-decider--gfd-bd--sa-brief">Strands Decider — GFD BD / SA
+Brief</h1>
+<blockquote>
+<p><strong>版本 2026-11-08</strong>。全部内容来自 AWS 公开博客、GitHub
+仓库与 Hugging Face 模型卡，可对外使用。引用链接见附录。 读者：GFD BD 与
+SA。BD 看 §0–§5；SA 全读，§9–§10 为技术细节。</p>
+</blockquote>
+<hr />
+<h2 id="0-一页速查">0. 一页速查</h2>
+<h3 id="背景为什么现在出现决策模型">背景：为什么现在出现"决策模型"</h3>
+<p>企业把 agent
+推到生产后，账单里出现了一个共同的结构：大模型调用量的大头不是在"写东西"，而是在做<strong>重复的判断题</strong>——这条消息该交给哪个子
+agent、这张工单属于哪个类别、这次工具调用的参数有没有依据、这条内容违不违规。每一次判断都要付一次
+Sonnet 级别的 token 费和 2–4
+秒延迟，而答案只是从几个固定选项里选一个。</p>
+<p>2026 年 9 月 TypeSafe AI 发布 Jev，提出"决策模型"（decision
+model，也叫 system one
+model）这个品类：专门做选择、是/否、打分，不生成文字，换来百毫秒延迟和校准过的置信度。AWS
+Strands Labs 在 10 月 1 日跟进开源了 <strong>Strands Decider
+2B</strong>，10 月下旬又加了四个 Gemma 4 尺寸，11 月初公布了 Amazon
+内部工单系统用它替换 Sonnet 4.6、成本降 98% 的生产案例。</p>
+<h3 id="它是什么不是什么">它是什么、不是什么</h3>
+<p>Strands Decider
+是一个<strong>开源、可私有部署、不用训练就能用的"判断题引擎"</strong>：给它一段文本（或
+JSON）加几个问题，它返回每个选项的概率和一个置信度。它不是小
+LLM——不会写代码、不会聊天、不会摘要，也不做多步推理。它填的是传统分类器（要训练、要
+ML 工程）和 LLM（贵、慢、不给置信度）之间的空档。</p>
+<h3 id="对-gfd-的五个关键点">对 GFD 的五个关键点</h3>
+<ol type="1">
+<li><strong>成本故事有官方背书</strong>：Amazon 内部工单分类，Sonnet 4.6
+→ Decider，每百万次 $22,200 →
+~$500，准确率不降。这是可以直接引用的数字。</li>
+<li><strong>中国区可落地</strong>：权重开源（Apache
+2.0），跑在客户自己账号的 SageMaker 私有端点上，BJS/ZHY 有
+g5；数据不出账号。对 Bedrock
+中国区模型有限的客户，这是一条补充路径。</li>
+<li><strong>置信度是差异化卖点</strong>：每个答案带校准概率，置信 ≥ 0.9
+时约 95% 正确。可以设阈值"不确定就回退大模型或转人工"——LLM API
+给不了这个。</li>
+<li><strong>目标客户已经在手里</strong>：高途、快看的 AgentCore
+客服路由，PylonTech
+的告警分级，韶音的售后邮件分类，生益的质检归类——都是"从已知目录选一个、每天跑几万次"的场景（§5）。</li>
+<li><strong>PoC 门槛低</strong>：一名 SA + 客户一名工程师，500–1,000
+条带标签历史数据，1–2 周。<code>pip install</code>
+本地就能先跑，SageMaker 一台 g5.xlarge 上生产。</li>
+</ol>
+<h3 id="一句话给客户">一句话给客户</h3>
+<p>"把 agent 里每天跑几十万次的判断题从大模型上拿下来，一台 g5
+搞定，大模型只留给需要写字的环节。Amazon 自己的工单系统这么做省了
+98%。"</p>
+<h3 id="三条边界">三条边界</h3>
+<p>① 不生成文本，不能写代码、聊天、摘要；② 上下文 4,096
+token，长文档要截；③ 没有多步推理，复杂判断仍交给 LLM。</p>
+<h3 id="关键数字sa-用">关键数字（SA 用）</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+<th>条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>参数量</td>
+<td>1.9B（Qwen3.5 底座）；Gemma 4 系列另有 E2B / E4B / 12B /
+26B-A4B</td>
+<td>—</td>
+</tr>
+<tr>
+<td>单次决策延迟</td>
+<td>中位 <strong>115 ms</strong>，P95 299 ms</td>
+<td>RTX 3090；M3 Pro Mac 153 ms</td>
+</tr>
+<tr>
+<td>准确率</td>
+<td>JevBench 公开集 231 题 <strong>77.9%</strong>（2B）；Gemma 4 26B-A4B
+<strong>89.6%</strong></td>
+<td>2B 级 33 个模型中第 3</td>
+</tr>
+<tr>
+<td>置信度可信度</td>
+<td>置信 ≥ 0.9 的答案约 <strong>95%</strong> 正确</td>
+<td>未见过的短分类任务</td>
+</tr>
+<tr>
+<td>生产成本</td>
+<td>每百万次决策 <strong>~$500</strong>（g5.xlarge）vs Sonnet 4.6
+~$22,200</td>
+<td>Amazon 内部工单案例，降 98%</td>
+</tr>
+<tr>
+<td>训练成本</td>
+<td>一张 RTX 3090 <strong>11 小时</strong>复现全部训练；8×H100 70
+分钟</td>
+<td>数据、脚本全开源</td>
+</tr>
+<tr>
+<td>许可</td>
+<td>Apache 2.0</td>
+<td>权重在 HF <code>StrandsAgents/</code> 与 <code>amazon/</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-定位llm-和传统分类器之间的空档">1. 定位：LLM
+和传统分类器之间的空档</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>传统分类器（BERT 微调等）</th>
+<th><strong>Strands Decider</strong></th>
+<th>LLM（Sonnet / GPT）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>要不要训练</td>
+<td>要，需标注数据和 ML 工程</td>
+<td><strong>开箱即用</strong>，选项在请求里定义</td>
+<td>不要</td>
+</tr>
+<tr>
+<td>标签集改动</td>
+<td>重训</td>
+<td><strong>改请求即可</strong>，权重里不存标签</td>
+<td>改 prompt</td>
+</tr>
+<tr>
+<td>置信度</td>
+<td>有但校准一般</td>
+<td><strong>校准过</strong>，可设阈值</td>
+<td>API 不给</td>
+</tr>
+<tr>
+<td>延迟</td>
+<td>毫秒级</td>
+<td><strong>~100 ms</strong></td>
+<td>秒级</td>
+</tr>
+<tr>
+<td>单次成本</td>
+<td>极低</td>
+<td>极低</td>
+<td>高</td>
+</tr>
+<tr>
+<td>能否解释</td>
+<td>否</td>
+<td>否</td>
+<td>能</td>
+</tr>
+<tr>
+<td>多步推理</td>
+<td>否</td>
+<td>否</td>
+<td>能</td>
+</tr>
+<tr>
+<td>多问题共享编码</td>
+<td>否</td>
+<td><strong>是</strong>，文本读一遍，每个问题只加自己的 token</td>
+<td>否</td>
+</tr>
+</tbody>
+</table>
+<p>Decider 的位置：比分类器省训练，比 LLM
+省钱省时间，代价是不能生成、不能推理。</p>
+<hr />
+<h2 id="2-为什么客户会在意">2. 为什么客户会在意</h2>
+<h3 id="21-成本amazon-内部工单案例2026-11-官方博客">2.1 成本（Amazon
+内部工单案例，2026-11 官方博客）</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Claude Sonnet 4.6（Bedrock 全球端点）</th>
+<th>Strands Decider E4B（SageMaker ml.g5.xlarge）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单价</td>
+<td>$3 / 1M 输入，$15 / 1M 输出</td>
+<td>$1.408 / 实例小时</td>
+</tr>
+<tr>
+<td>Token / 工单</td>
+<td>6,724（输入 6,554 + 输出 170）</td>
+<td>2,010（输入 2,009 + 输出 1）</td>
+</tr>
+<tr>
+<td>每工单</td>
+<td>$0.0222</td>
+<td>~$0.0005</td>
+</tr>
+<tr>
+<td>每百万工单</td>
+<td>~$22,200</td>
+<td>~$500（满载 $250）</td>
+</tr>
+<tr>
+<td>单次耗时</td>
+<td>4,215 ms</td>
+<td>897 ms</td>
+</tr>
+</tbody>
+</table>
+<p>准确率在独立测试集上 E4B 超过生产中的 Sonnet。Lambda
+平均执行时长当天下降 74%。</p>
+<h3 id="22-延迟">2.2 延迟</h3>
+<p>百毫秒级意味着可以放进 LLM
+调用放不进的位置：工具调用前的参数检查、每一轮对话的路由、每条消息的
+guardrail。</p>
+<h3 id="23-合规与数据驻留">2.3 合规与数据驻留</h3>
+<p>权重开源、SageMaker 私有端点、网络隔离、权重从客户 S3
+拷入。<strong>中国区可部署</strong>（SageMaker + g5 在 BJS/ZHY
+都有），数据不出客户账号——这是对 GFD 客户最实际的一点，也是 Bedrock
+中国区模型有限的情况下的补充路径。</p>
+<h3 id="24-置信度">2.4 置信度</h3>
+<p>每个答案带校准概率，官方实测置信 ≥ 0.9 时约 95%
+正确。可以设阈值："不确定就回退到 Bedrock 大模型或转人工"。这是 LLM API
+给不了的能力。</p>
+<hr />
+<h2 id="3-生产案例amazon-内部工单分类">3. 生产案例：Amazon
+内部工单分类</h2>
+<p>来源：Strands 官方博客 2026-11-08，作者为 Amazon
+内部工单系统的两位工程师。</p>
+<h3 id="31-场景">3.1 场景</h3>
+<p>Amazon 和 AWS 团队用一个全公司级 ticketing
+系统，工单包含客户升级、容量申请、自动告警、安全发现等，要归入
+<strong>20 个类别</strong>。此前用 Claude Sonnet 4.6，每张工单跑一个长
+system prompt，生成 JSON 并对固定标签集做推理。</p>
+<h3 id="32-改造步骤">3.2 改造步骤</h3>
+<ol type="1">
+<li><strong>重写标签</strong>：生产环境的标签描述本身就超过 Decider 的
+4,096 token 窗口，于是把 20 个标签各改写成一两句判据，作为一个
+<code>choice</code> 问题的 20 个选项，再加一个 "none"</li>
+<li><strong>工单数据照旧</strong>：和给 Sonnet
+的一样；超长工单丢弃最旧的评论</li>
+<li><strong>选版本</strong>：先用 2B 原版，测试集上 Gemma 4 E4B
+明显更好，切到 E4B</li>
+<li><strong>调阈值</strong>：设定置信度门槛，低于门槛不打标签</li>
+<li><strong>验证</strong>：在另一组工单上 E4B 超过生产中的 Sonnet</li>
+</ol>
+<h3 id="33-部署架构全部标准-aws-服务">3.3 部署架构（全部标准 AWS
+服务）</h3>
+<pre><code>工单事件 ──► SQS ──► Lambda ──► SageMaker AI Endpoint
+                        │          ml.g5.xlarge（1×A10G 24 GB）
+                        │          模型占 ~19 GiB，~640 ms/次
+                        │          网络隔离，容器无出站；权重启动时从 S3 拷入
+                        │          按流量自动扩缩
+                        │
+                  AppConfig 三档开关   CloudWatch 日志 / 指标 / 告警
+                  CDK：Beta → Gamma → Prod</code></pre>
+<h3 id="34-灰度方法appconfig-三档开关作者说不管用什么模型都该照抄">3.4
+灰度方法：AppConfig 三档开关（作者说"不管用什么模型都该照抄"）</h3>
+<table>
+<thead>
+<tr>
+<th>档位</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BEDROCK</code></td>
+<td>只跑 Sonnet，Decider 不调用</td>
+</tr>
+<tr>
+<td><code>DUAL</code></td>
+<td>两边并行；Sonnet 结果生效，Decider 结果只做对比</td>
+</tr>
+<tr>
+<td><code>DECIDER</code></td>
+<td>只跑 Decider，Bedrock 不调用</td>
+</tr>
+</tbody>
+</table>
+<p>在真实流量上跑 DUAL、逐条审分歧，比任何离线评测更有用；回滚是 45
+秒的配置改动。</p>
+<h3 id="35-结果">3.5 结果</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Sonnet 4.6</th>
+<th>Decider E4B</th>
+<th>改善</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平均单次耗时</td>
+<td>4,215 ms</td>
+<td>897 ms</td>
+<td>-78%</td>
+</tr>
+<tr>
+<td>输入 token / 工单</td>
+<td>6,554</td>
+<td>2,009</td>
+<td></td>
+</tr>
+<tr>
+<td>输出 token / 工单</td>
+<td>170</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>总 token / 工单</td>
+<td>6,724</td>
+<td>2,010</td>
+<td>-70%</td>
+</tr>
+<tr>
+<td>每百万工单成本</td>
+<td>~$22,200</td>
+<td>~$500</td>
+<td>-98%</td>
+</tr>
+</tbody>
+</table>
+<p>Token 下降有两个来源：输出从 JSON 变成一个选项；prompt 短得多。单实例
+640 ms/次 → 约 5,600 次/小时，满载 $250 / 百万；留突发余量后实际约
+$500。</p>
+<h3 id="36-作者总结的适用判据">3.6 作者总结的适用判据</h3>
+<p><strong>成立的前提</strong>：闭合选项集、量大、原路径延迟是痛点。
+<strong>不适合</strong>：标签需要解释文字、目录每周变、有用上下文塞不进几千
+token。</p>
+<h3 id="37-踩坑">3.7 踩坑</h3>
+<p><strong>JSON key 顺序会让输出概率变动最多 0.19。</strong> 同一内容换
+key 顺序，概率就变。现在每个请求都先排序 key。如果你把决策模型放在 API
+后面，比较不同运行前先确认这一点。</p>
+<hr />
+<h2 id="4-官方列出的场景">4. 官方列出的场景</h2>
+<p>来自 GitHub README "What can I do with it" 与发布博客：</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>模型路由</strong></td>
+<td>给任务挑合适的 LLM（简单问题走小模型，复杂走大模型）</td>
+</tr>
+<tr>
+<td><strong>工具选择</strong></td>
+<td>决定 agent 下一步该调哪个工具</td>
+</tr>
+<tr>
+<td><strong>参数检查</strong></td>
+<td>工具调用执行前验证参数是否有依据</td>
+</tr>
+<tr>
+<td><strong>分流 (Triage)</strong></td>
+<td>把进来的请求路由到该负责的团队或队列</td>
+</tr>
+<tr>
+<td><strong>Guardrail</strong></td>
+<td>grounding 检查、安全分类、策略分类、PII 检测</td>
+</tr>
+<tr>
+<td><strong>评估</strong></td>
+<td>低成本给模型输出打分、判断答案是否充分</td>
+</tr>
+<tr>
+<td><strong>混合 agent</strong></td>
+<td>LLM 做难决策，Decider 做机械决策，降成本降延迟</td>
+</tr>
+<tr>
+<td>其他</td>
+<td>记忆管理、上下文管理、与固定工作流语言结合、玩游戏、走迷宫</td>
+</tr>
+</tbody>
+</table>
+<h3 id="41-官方-agent-示例工具调用前的拦截">4.1 官方 agent
+示例：工具调用前的拦截</h3>
+<p>仓库 <code>examples/strands/</code> 里的 demo：agent 有一个
+<code>get_weather</code> 工具和一个刻意"急躁"的 system
+prompt，用户问"天气怎么样"不说城市，agent 会猜一个城市就调工具。Decider
+在 <code>before_tool_call</code> 拦截点读对话和拟调用的工具，回答两个
+noul 问题：</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>QUESTIONS <span class="op">=</span> {</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;args_grounded&quot;</span>: Decider.noul(</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;Are the tool&#39;s argument values grounded in facts the user actually provided?&quot;</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>      {<span class="st">&quot;true&quot;</span>: <span class="st">&quot;every argument value traces back to something the user said&quot;</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>       <span class="st">&quot;false&quot;</span>: <span class="st">&quot;an argument value was guessed or invented, not stated by the user&quot;</span>}),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;premature&quot;</span>: Decider.noul(</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;Is it premature to call this tool now, before clarifying with the user?&quot;</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>      {<span class="st">&quot;true&quot;</span>: <span class="st">&quot;the assistant should ask a clarifying question before calling the tool&quot;</span>,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>       <span class="st">&quot;false&quot;</span>: <span class="st">&quot;there is nothing left to clarify; calling now is appropriate&quot;</span>}),</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>几行 Python 把概率变成决策，返回 Proceed / Deny /
+Confirm（停下问人）/
+Guide（把反馈还给模型重来）。要点：<strong>这么便宜的决策可以放在 LLM
+调用永远放不进去的位置</strong>。</p>
+<h3 id="42-社区衍生">4.2 社区衍生</h3>
+<ul>
+<li><code>vatsalmpatel/strands-decider-2B-pii-v1</code>：PII
+检测微调版，先 noul "含 PII 吗"，再 choice 类型（联系方式 / 政府 ID /
+金融 / 健康 / 身份 / 在线 ID）</li>
+<li><code>onnx-community/...-ONNX</code>：ONNX 转换</li>
+<li><code>alxnahas/strands-decider-2B-webgpu</code>：LoRA
+合并后量化，纯浏览器 WebGPU 运行</li>
+<li><code>stephenlb/system-one-model</code>：用 gemma-4-12B
+自建的同类模型</li>
+</ul>
+<hr />
+<h2 id="5-gfd-客户与场景对位">5. GFD 客户与场景对位</h2>
+<p><strong>画像</strong>：已在用 Bedrock / Claude
+做分类、路由、审核的客户，月账单里 token 大头是重复短决策。</p>
+<table>
+<thead>
+<tr>
+<th>GFD 客户</th>
+<th>已有 AWS 工作负载</th>
+<th>Decider 可替掉的环节</th>
+<th>问题类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>高途教育</td>
+<td>AgentCore 智能客服（$240K）</td>
+<td>对话前置路由：退费 / 课程 / 技术 / 投诉 → 子 agent</td>
+<td>choice</td>
+</tr>
+<tr>
+<td>快看漫画</td>
+<td>AgentCore Runtime 客服 agent（ZHY）</td>
+<td>同上 + 用户内容审核</td>
+<td>choice + noul</td>
+</tr>
+<tr>
+<td>PylonTech</td>
+<td>储能 IoT 平台 + AgentCore 问数</td>
+<td>告警分级 critical / warn / info / ignore，每天海量</td>
+<td>score</td>
+</tr>
+<tr>
+<td>韶音 Shokz</td>
+<td>SES 售后邮件（投递率 98.6%）</td>
+<td>来件分类：退换货 / 技术 / 物流 / 垃圾；紧急度</td>
+<td>choice + noul</td>
+</tr>
+<tr>
+<td>生益电子</td>
+<td>PCB 制造三大 AI 场景、OpenClaw on AgentCore</td>
+<td>质检描述 → 缺陷类型；MES 工单归类；OpenClaw 工具调用前参数检查</td>
+<td>choice + noul</td>
+</tr>
+<tr>
+<td>车车科技 / 时间赛跑</td>
+<td>Kiro + Bedrock</td>
+<td>保险询价意图识别、风控是/否初筛</td>
+<td>choice + noul</td>
+</tr>
+<tr>
+<td>ICS US</td>
+<td>Bedrock 合规法律知识库</td>
+<td>文档类型分类；敏感信息门禁</td>
+<td>choice + noul</td>
+</tr>
+<tr>
+<td>FOXESS</td>
+<td>Transcribe 替代 Zendesk 转写</td>
+<td>转写文本后自动归类工单，闭环</td>
+<td>choice</td>
+</tr>
+<tr>
+<td>麦田能源</td>
+<td>语音控制设备 agent（自管 VM）</td>
+<td>语音意图 → 设备动作路由</td>
+<td>choice</td>
+</tr>
+<tr>
+<td>禾望电气</td>
+<td>Kiro 嵌入式研发</td>
+<td>20 年工程文档入 RAG 前的分类与敏感度标记</td>
+<td>choice + noul</td>
+</tr>
+</tbody>
+</table>
+<p><strong>切入话术</strong></p>
+<ul>
+<li>对 CTO："你们 agent
+里每天跑几十万次的判断题，现在每次都在付大模型的钱。Amazon
+自己把工单分类从 Sonnet 换成这个 2B 模型，省了 98%，准确率没掉。"</li>
+<li>对架构师："它不是小 LLM，是分类器和 LLM
+之间的东西：不用训练、带校准置信度、一次编码多问。放在
+<code>before_tool_call</code> 这种 LLM 进不去的位置。"</li>
+<li>对合规："权重开源，跑在你自己账号的 SageMaker
+私有端点里，中国区可部署，数据不出去。"</li>
+</ul>
+<hr />
+<h2 id="6-落地步骤12-周-poc">6. 落地步骤（1–2 周 PoC）</h2>
+<p><strong>人力</strong>：一名 SA + 客户一名工程师。</p>
+<ol type="1">
+<li><strong>选任务</strong>：一个闭合目录的分类或路由任务，选项 ≤
+几十个；取 500–1,000 条带标签历史数据</li>
+<li><strong>写选项</strong>：每个标签压成一两句判据，加 "none"；state
+控制在 4K token 内，长文本截旧内容</li>
+<li><strong>本地验证</strong>：<code>pip install strands-decider</code>，CLI
+跑几十条看概率分布；Mac 用 <code>--device mlx</code></li>
+<li><strong>跑评估</strong>：用仓库
+<code>skills/customize-decider/</code> 的 skill（给 AI agent 的 Markdown
+指引），在客户数据上给每个发布版本打分，决定用 2B / E4B /
+12B，以及是否需要微调</li>
+<li><strong>部署</strong>：SageMaker ml.g5.xlarge
+端点（中国区同样机型），网络隔离，权重放客户 S3；参考
+<code>deploy/README.md</code></li>
+<li><strong>灰度</strong>：AppConfig 三档，<code>DUAL</code>
+跑两周，逐条审分歧</li>
+<li><strong>调阈值</strong>：按置信度设门槛，低于门槛回退 Bedrock
+或人工</li>
+<li><strong>切换</strong>：<code>DECIDER</code>，保留开关；用
+<code>benchmark/</code> 跑吞吐和成本对比</li>
+</ol>
+<p><strong>微调</strong>（可选）：仓库给完整训练配方，一张 RTX 3090 11
+小时或 8×H100 70 分钟；数据来源与许可全列在
+<code>data/sources.md</code>。</p>
+<hr />
+<h2 id="7-已知坑与限制">7. 已知坑与限制</h2>
+<table>
+<thead>
+<tr>
+<th>坑</th>
+<th>细节</th>
+<th>对策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JSON key 顺序</td>
+<td>换顺序概率最多漂 0.19</td>
+<td>请求前排序 key</td>
+</tr>
+<tr>
+<td>上下文窗口</td>
+<td>4,096 token</td>
+<td>截旧内容；标签描述压短</td>
+</tr>
+<tr>
+<td>多步推理</td>
+<td>长文档、需要几步推理的判断会失手</td>
+<td>这类留给 LLM</td>
+</tr>
+<tr>
+<td>问题措辞不敏感</td>
+<td>state 和选项不变、只改问题，可能返回同样答案</td>
+<td>测试时变换 state 而非问题</td>
+</tr>
+<tr>
+<td>校准来源</td>
+<td>温度在短分类任务上拟合</td>
+<td>自己流量上重测阈值</td>
+</tr>
+<tr>
+<td>中文</td>
+<td>无公开 benchmark</td>
+<td>客户数据先测</td>
+</tr>
+<tr>
+<td>版本差异</td>
+<td>2B 原版 vs E4B 等效果不同</td>
+<td>用自己数据选</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>CPU 可跑但延迟高</td>
+<td>g5.xlarge 单实例约 5,600 次/小时</td>
+</tr>
+<tr>
+<td>Gemma 4 安装</td>
+<td>10 月时还不在 PyPI 包里</td>
+<td><code>pip install "strands-decider&gt;=0.2.0"</code> 或从 git
+装</td>
+</tr>
+<tr>
+<td>阻断类决策</td>
+<td>会拦截动作或路由敏感工作</td>
+<td>记录输入输出，复核错例</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-竞品对位">8. 竞品对位</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Strands Decider</th>
+<th>TypeSafe AI Jev</th>
+<th>自训 BERT 分类器</th>
+<th>直接用 LLM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>开箱可用</td>
+<td>✓</td>
+<td>✓</td>
+<td>要训练</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>校准置信度</td>
+<td>✓</td>
+<td>✓</td>
+<td>一般</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>一次编码多问</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>训练配方、数据全开源</td>
+<td>✓</td>
+<td>✗</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>多尺寸可选</td>
+<td>✓ 5 个</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>图像输入</td>
+<td>✓（Qwen 版）</td>
+<td>待确认</td>
+<td>✗</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>可生成解释</td>
+<td>✗</td>
+<td>✗</td>
+<td>✗</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>中国区私有部署</td>
+<td>✓ SageMaker</td>
+<td>待确认</td>
+<td>✓</td>
+<td>Bedrock 中国区模型有限</td>
+</tr>
+<tr>
+<td>许可</td>
+<td>Apache 2.0</td>
+<td>待确认</td>
+<td>—</td>
+<td>商业</td>
+</tr>
+</tbody>
+</table>
+<p>Jev 先发一个月，是这类模型的命名来源（JevBench）。Decider
+的差异是训练配方和数据全开源、多尺寸、以及和 Strands Agents SDK
+的拦截点集成。</p>
+<hr />
+<h2 id="9-技术细节">9. 技术细节</h2>
+<h3 id="91-架构">9.1 架构</h3>
+<ol type="1">
+<li>取一个预训练 decoder LLM 的"躯干"（Qwen3.5-2B-Base 或 Gemma 4
+instruction-tuned）</li>
+<li><strong>去掉 LM head</strong>，模型从此不能生成文本</li>
+<li>换上约 100 万参数的 <strong>pointer head</strong>：对每个选项，比较
+<code>&lt;answer&gt;</code> 位置的隐状态与该选项最后一个 token
+的隐状态，打一个分</li>
+<li>躯干用 <strong>rank-16 LoRA</strong> 微调；head 跑 fp32</li>
+<li>三种问题类型都来自同一个 masked softmax，只是读法不同</li>
+</ol>
+<p>因为 head
+不存每个选项的参数，所以：模型学不会"第一个选项通常对"；选项数量没有上限；标签集由请求定义，不烙在权重里。</p>
+<p>第一代用 slot
+head（把末尾隐状态映射到固定槽位），效果明显差；现在是第二代架构。</p>
+<h3 id="91a-什么是底座qwen-和-gemma-是什么关系">9.1a 什么是"底座"，Qwen
+和 Gemma 是什么关系</h3>
+<p><strong>底座（base / torso）</strong>：Strands Decider
+不从零训练模型，而是拿一个现成的开源 LLM
+当"躯干"，砍掉它的文字生成头（LM head），换上自己的决策头（pointer
+head），再用 LoRA 微调。<strong>真正属于 AWS 的只有</strong>：约 100
+万参数的决策头、LoRA
+适配器、训练数据与配方。躯干里"理解语言"的能力来自底座模型。</p>
+<p><strong>Qwen 和 Gemma 是两个可选底座，互相没有关系</strong>，AWS
+分别在它们上面各做了一版：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Qwen3.5-2B-Base</th>
+<th>Gemma 4（E2B / E4B / 12B / 26B-A4B）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出品方</td>
+<td>阿里巴巴通义千问</td>
+<td>Google DeepMind</td>
+</tr>
+<tr>
+<td>许可</td>
+<td>Apache 2.0</td>
+<td>Apache 2.0</td>
+</tr>
+<tr>
+<td>Decider 版本</td>
+<td>hobson-v19 / v21 / <strong>v1-2610</strong>（首发线，10 月 1
+日）</td>
+<td><strong>v1-2610</strong> 四个尺寸（10 月下旬加入）</td>
+</tr>
+<tr>
+<td>特点</td>
+<td>原生多模态，Decider 保留视觉塔，可看图</td>
+<td>只读文本；尺寸选择多；E4B 是 Amazon 工单案例实际采用</td>
+</tr>
+<tr>
+<td>训练数据</td>
+<td>246,678 行；教师模型 gemma-4-31B-it</td>
+<td>hobson-v21 的 123,339 行 + 12,263 行代码任务；教师模型
+Qwen3.5-4B</td>
+</tr>
+</tbody>
+</table>
+<p>同一套决策头和配方，先套在阿里 Qwen 上发 2B 版，再套在 Google Gemma 4
+上发四个尺寸。两条线回答同样三类问题、用同一个 CLI，换 model ID
+即可切换。训练时两家互为教师：Qwen 版的教师是 Gemma 31B，Gemma
+版的教师是 Qwen 4B。</p>
+<p><strong>对客户怎么讲</strong>：底座是第三方开源模型，AWS
+开源的是其上的决策头与训练方法。选 Qwen 版还是 Gemma
+版看客户合规偏好——部分中国客户对 Qwen
+底座更放心，部分出海客户反过来；两者许可相同。</p>
+<h3 id="92-三种问题类型">9.2 三种问题类型</h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>问法</th>
+<th>返回</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>choice</code></td>
+<td>从 N 选 1</td>
+<td>每个选项的概率 + 置信度</td>
+<td>"这张工单该哪个团队处理？=billing, sales, retail"</td>
+</tr>
+<tr>
+<td><code>noul</code></td>
+<td>是/否</td>
+<td>一个 0–1 概率（靠近 1 = Yes）</td>
+<td>"这段话有紧急感吗？"</td>
+</tr>
+<tr>
+<td><code>score</code></td>
+<td>有序量表</td>
+<td>期望值 + 置信度 + 每档概率</td>
+<td>"作者多沮丧？=calm, frustrated, depressed"</td>
+</tr>
+</tbody>
+</table>
+<p>同一段 state 可以一次问多个问题，文本只编码一次，每个问题只加自己的
+token。</p>
+<h3 id="93-cli-示例官方-readme">9.3 CLI 示例（官方 README）</h3>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install strands-decider</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">strands-decider</span> ask StrandsAgents/strands-decider-2B-qwen3.5-v1-2610 <span class="dt">\</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--state</span> <span class="st">&quot;Help! My payouts have been failing for 3 days!&quot;</span> <span class="dt">\</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">--choice</span> <span class="st">&quot;Which team should handle this?=billing,sales,retail&quot;</span> <span class="dt">\</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">--noul</span>  <span class="st">&quot;Does this convey urgency?&quot;</span> <span class="dt">\</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">--score</span> <span class="st">&quot;How frustrated is the writer?=calm,frustrated,depressed&quot;</span></span></code></pre></div>
+<p>输出：</p>
+<pre><code>noul_0  noul = 0.858
+choice_0 -&gt; billing (confidence 0.659)
+  billing 0.773 / sales 0.121 / retail 0.106
+score_0 score = 1.03 (confidence 0.509)
+  calm 0.196 / frustrated 0.574 / depressed 0.230</code></pre>
+<p>同样的问题换 Gemma 4 E4B：billing 置信度 0.951，urgency
+0.959——更大的模型更确定。</p>
+<h3 id="94-http-服务">9.4 HTTP 服务</h3>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">strands-decider</span> serve StrandsAgents/strands-decider-2B-qwen3.5-v1-2610 <span class="at">--port</span> 8000</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> localhost:8000/v1/systemone <span class="at">-H</span> <span class="st">&#39;content-type: application/json&#39;</span> <span class="at">-d</span> <span class="st">&#39;{</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;state&quot;: &quot;Help! My payouts have been failing for 3 days!&quot;,</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;questions&quot;: {&quot;is_urgent&quot;: {&quot;type&quot;: &quot;noul&quot;, &quot;instructions&quot;: &quot;Does this convey urgency?&quot;}}</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="st">}&#39;</span></span></code></pre></div>
+<p>返回含 <code>answers</code>、<code>usage</code>（input_tokens 86 /
+output_tokens
+1）、<code>latency_ms</code>。这个服务就是生产部署的东西。</p>
+<h3 id="95-图像输入">9.5 图像输入</h3>
+<p>Qwen3.5 版本保留视觉塔，<code>--vision</code> 启动后 state 里可带
+base64
+图片，<strong>没做过图像训练</strong>也能答（"签名栏填了吗？"）。NaturalBench
+上校准 ECE 0.014。Gemma 4 版本只读文本。</p>
+<hr />
+<h2 id="10-版本与选型">10. 版本与选型</h2>
+<h3 id="101-版本谱系">10.1 版本谱系</h3>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>底座</th>
+<th>JevBench 231 题</th>
+<th>Brier</th>
+<th>权重显存 (bf16)</th>
+<th>H100 中位延迟</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2B-hobson-v19</td>
+<td>Qwen3.5-2B</td>
+<td>167 (72.3%)</td>
+<td>0.342</td>
+<td>~4 GB</td>
+<td>115 ms (3090)</td>
+<td>2026-10-01 首发</td>
+</tr>
+<tr>
+<td>2B-hobson-v21</td>
+<td>Qwen3.5-2B</td>
+<td>176 (76.2%)</td>
+<td>0.323</td>
+<td>~4 GB</td>
+<td>同上</td>
+<td>迭代版</td>
+</tr>
+<tr>
+<td><strong>2B-qwen3.5-v1-2610</strong></td>
+<td>Qwen3.5-2B</td>
+<td><strong>180 (77.9%)</strong></td>
+<td>0.280</td>
+<td>~4 GB</td>
+<td>同上</td>
+<td><strong>当前参考模型</strong>；数据量翻倍至 246,678
+行，加代码任务和规则应用任务；教师 gemma-4-31B-it；三次训练 soup</td>
+</tr>
+<tr>
+<td>E2B-gemma4-v1-2610</td>
+<td>Gemma 4 E2B</td>
+<td>180 (77.9%)</td>
+<td>0.313</td>
+<td>~9 GB</td>
+<td>102 ms</td>
+<td>最小，可 CPU</td>
+</tr>
+<tr>
+<td><strong>E4B-gemma4-v1-2610</strong></td>
+<td>Gemma 4 E4B</td>
+<td><strong>187 (81.0%)</strong></td>
+<td>0.243</td>
+<td>~15 GB</td>
+<td>139 ms</td>
+<td><strong>Amazon 工单案例实际采用</strong>；适合与其他负载共享一张
+GPU</td>
+</tr>
+<tr>
+<td>12B-gemma4-v1-2610</td>
+<td>Gemma 4 12B</td>
+<td>200 (86.6%)</td>
+<td>0.173</td>
+<td>~23 GB</td>
+<td>136 ms</td>
+<td>准确率与 26B 差 3 点，延迟一半</td>
+</tr>
+<tr>
+<td>26B-A4B-gemma4-v1-2610</td>
+<td>Gemma 4 26B MoE（激活 ~4B）</td>
+<td>207 (89.6%)</td>
+<td>0.162</td>
+<td>~51 GB</td>
+<td>245 ms</td>
+<td>最准、校准最好</td>
+</tr>
+</tbody>
+</table>
+<p>命名规则：<code>strands-decider-&lt;size&gt;-&lt;base&gt;-v&lt;N&gt;-&lt;YYMM&gt;</code>。五个
+v1 模型同时发在 HF <code>StrandsAgents/</code> 和 <code>amazon/</code>
+组织下。</p>
+<h3 id="102-官方选型建议">10.2 官方选型建议</h3>
+<p>先用 E2B 测自己的任务；不达标依次试 E4B、12B，最后才 26B-A4B。12B
+在多个评测集上追平或超过 26B，延迟只有一半。所有 Gemma 4 版本都能在 CPU
+上跑。</p>
+<h3 id="103-中国区可用性">10.3 中国区可用性</h3>
+<p>SageMaker 和 g5 实例在 BJS / ZHY 可用；模型权重从 HF 下载后放客户
+S3。<strong>没有公开的中文效果
+benchmark</strong>，中文场景必须在客户数据上先测。</p>
+<hr />
+<h2 id="11-口径">11. 口径</h2>
+<ul>
+<li>全部内容公开可对外；"Amazon 内部节省数百万美元 token 成本"
+是官方博客原话，可引用</li>
+<li>不要承诺中国区 SageMaker 上的延迟和成本数字，先在客户账号测</li>
+<li>不要把它说成"小 LLM"——不会生成文本是卖点也是边界</li>
+<li>Gemma 4 底座是 Google 的 Apache-2.0
+模型，向客户介绍时说清底座来源</li>
+</ul>
+<hr />
+<h2 id="附录-a引用链接">附录 A：引用链接</h2>
+<table>
+<thead>
+<tr>
+<th>链接</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a
+href="https://strandsagents.com/blog/introducing-strands-decider/">https://strandsagents.com/blog/introducing-strands-decider/</a></td>
+<td>发布博客（2026-10-01）：定位、架构、JevBench 名次、延迟曲线、agent
+拦截示例</td>
+</tr>
+<tr>
+<td><a
+href="https://strandsagents.com/blog/strands-decider-gemma-4-models/">https://strandsagents.com/blog/strands-decider-gemma-4-models/</a></td>
+<td>Gemma 4 四个尺寸公告：对比表、选型建议、训练数据</td>
+</tr>
+<tr>
+<td><a
+href="https://strandsagents.com/blog/amazon-saves-millions-replacing-sonnet-with-strands-decider/">https://strandsagents.com/blog/amazon-saves-millions-replacing-sonnet-with-strands-decider/</a></td>
+<td>Amazon 内部工单案例（2026-11）：架构、三档开关、成本与延迟数据、JSON
+key 坑</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/strands-labs/strands-decider">https://github.com/strands-labs/strands-decider</a></td>
+<td>代码、README（CLI / HTTP / 图像 / 部署 / 训练 /
+研究记录）、<code>skills/customize-decider/</code>、<code>examples/strands/</code>、<code>benchmark/</code></td>
+</tr>
+<tr>
+<td><a
+href="https://huggingface.co/StrandsAgents">https://huggingface.co/StrandsAgents</a></td>
+<td>全部模型权重（也镜像在 <code>amazon/</code> 组织）</td>
+</tr>
+<tr>
+<td><a
+href="https://huggingface.co/StrandsAgents/strands-decider-2B-hobson-v21">https://huggingface.co/StrandsAgents/strands-decider-2B-hobson-v21</a></td>
+<td>模型卡</td>
+</tr>
+<tr>
+<td><a
+href="https://huggingface.co/StrandsAgents/strands-decider-E4B-gemma4-v1-2610">https://huggingface.co/StrandsAgents/strands-decider-E4B-gemma4-v1-2610</a></td>
+<td>Amazon 工单案例采用的版本</td>
+</tr>
+<tr>
+<td><a
+href="https://huggingface.co/vatsalmpatel/strands-decider-2B-pii-v1">https://huggingface.co/vatsalmpatel/strands-decider-2B-pii-v1</a></td>
+<td>社区 PII 检测微调版</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/strands-agents/sdk-python">https://github.com/strands-agents/sdk-python</a></td>
+<td>Strands Agents SDK（拦截点 <code>before_tool_call</code> 所在）</td>
+</tr>
+<tr>
+<td><a
+href="https://discord.gg/Wa4CQrxsP">https://discord.gg/Wa4CQrxsP</a></td>
+<td>Strands Decider Discord 频道</td>
+</tr>
+</tbody>
+</table>
+</main>
+</div>
+<script>
+// 1) 来源行弱化  2) 第一列是长句的表格放开 nowrap  3) Mermaid
+document.querySelectorAll('main p').forEach(p=>{if(/^\[来源[:：]/.test(p.textContent.trim()))p.classList.add('src');});
+document.querySelectorAll('main table').forEach(t=>{
+  const cells=[...t.querySelectorAll('td:first-child')];
+  if(cells.some(c=>c.textContent.trim().length>14))t.classList.add('wide-first');
+});
+document.querySelectorAll('pre.mermaid > code, pre > code.mermaid, code.language-mermaid').forEach(c=>{
+  const pre=c.closest('pre'); const wrap=document.createElement('div'); wrap.className='diagram';
+  const m=document.createElement('pre'); m.className='mermaid'; m.textContent=c.textContent;
+  wrap.innerHTML='<div class="tools"><button data-act="zoom">⤢ 放大查看</button></div><div class="hint">图随窗口自动缩放；点右上角放大可按原始尺寸查看、滚动与缩放</div>';
+  wrap.insertBefore(m,wrap.firstChild); pre.replaceWith(wrap);
+});
+// lightbox
+const lb=document.createElement('div'); lb.className='lightbox';
+lb.innerHTML='<div class="tools"><span>图 — 滚轮/拖动浏览</span><button data-z="-">−</button><button data-z="0">100%</button><button data-z="+">+</button><button data-z="fit">适应窗口</button><button data-z="x">关闭 Esc</button></div><div class="canvas"></div>';
+document.body.appendChild(lb);
+let scale=1, cur=null;
+function apply(){ if(!cur) return; cur.style.transform='scale('+scale+')'; cur.parentElement.style.width=(cur.getBBox?cur.viewBox.baseVal.width*scale:0)+'px'; }
+function openLB(svg){ const c=lb.querySelector('.canvas'); c.innerHTML=''; cur=svg.cloneNode(true); cur.removeAttribute('style'); cur.style.maxWidth='none';
+  const vb=cur.viewBox.baseVal; cur.setAttribute('width',vb.width); cur.setAttribute('height',vb.height);
+  const holder=document.createElement('div'); holder.appendChild(cur); c.appendChild(holder); scale=1; apply(); lb.classList.add('open'); }
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.act==='zoom'){ const svg=b.closest('.diagram').querySelector('svg'); if(svg) openLB(svg); }
+  if(b.dataset.z){ const z=b.dataset.z; if(z==='x') lb.classList.remove('open'); else if(z==='+') scale=Math.min(scale*1.25,4); else if(z==='-') scale=Math.max(scale/1.25,.3); else if(z==='0') scale=1; else if(z==='fit'){ const c=lb.querySelector('.canvas'); scale=Math.min((c.clientWidth-60)/cur.viewBox.baseVal.width,(c.clientHeight-60)/cur.viewBox.baseVal.height); } apply(); }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') lb.classList.remove('open'); });
+// drag to pan
+(()=>{const c=lb.querySelector('.canvas'); let d=null; c.addEventListener('mousedown',e=>{d={x:e.clientX,y:e.clientY,l:c.scrollLeft,t:c.scrollTop};c.style.cursor='grabbing'}); window.addEventListener('mouseup',()=>{d=null;c.style.cursor='grab'}); window.addEventListener('mousemove',e=>{if(!d)return;c.scrollLeft=d.l-(e.clientX-d.x);c.scrollTop=d.t-(e.clientY-d.y)});
+ c.addEventListener('wheel',e=>{ if(e.ctrlKey||e.metaKey){ e.preventDefault(); scale=Math.max(.3,Math.min(4,scale*(e.deltaY<0?1.1:0.9))); apply(); } },{passive:false});})();
+</script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:'neutral',flowchart:{useMaxWidth:true,htmlLabels:true,nodeSpacing:30,rankSpacing:45},themeVariables:{fontFamily:"-apple-system,PingFang SC,Helvetica Neue,sans-serif",fontSize:"13px"},securityLevel:'loose'});
+</script>
+</body>
+</html>
